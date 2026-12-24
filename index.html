@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Made for HIBA ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="matrix"></canvas>
+<canvas id="stars"></canvas>
+<div id="hearts"></div>
+
+<button id="music" class="music" aria-label="Play music">♫</button>
+<div class="sound-hint" id="soundHint">TAP ♫ FOR MUSIC</div>
+
+<main id="stage">
+  <section class="countdown scene active" id="countScene">
+    <div class="count-number" id="countNumber">3</div>
+    <p class="tiny">A LITTLE SURPRISE IS WAITING FOR YOU</p>
+  </section>
+
+  <section class="birthday scene" id="birthdayScene">
+    <div class="particle-title" id="particleTitle">HAPPY BIRTHDAY</div>
+    <div class="sticker">🐱<span>🎂</span><span>🎈</span><span>💛</span></div>
+    <p class="tiny">MADE WITH LOVE, JUST FOR YOU</p>
+  </section>
+
+  <section class="memories scene" id="memoryScene">
+    <div class="note" id="note">Happy Birthday <span>💕</span></div>
+    <div class="photo-stage" id="photoStage">
+      <div class="flip-card card-a"><img src="assets/hiba-1.jpg" alt="Hiba"></div>
+      <div class="flip-card card-b"><img src="assets/hiba-2.jpg" alt="Hiba"></div>
+      <div class="flip-card card-c"><img src="assets/hiba-3.jpg" alt="Hiba"></div>
+    </div>
+    <div class="heart-collage" id="heartCollage" aria-label="A heart made of Hiba's photos"></div>
+    <div class="bottom-message">A LITTLE WORLD, MADE FOR HIBA <span>♡</span></div>
+  </section>
+</main>
+
+<div class="tap-cover" id="tapCover">
+  <div class="tap-card">
+    <div class="tap-heart">♡</div>
+    <h1>Made for <em>HIBA</em></h1>
+    <p>There is a little surprise waiting for you...</p>
+    <button id="start">Open your surprise</button>
+    <small>WITH LOVE ♡</small>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

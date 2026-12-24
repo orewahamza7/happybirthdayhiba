@@ -1,0 +1,51 @@
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000;color:#fff}
+body{font-family:"Playfair Display",serif}
+#matrix,#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#stars{z-index:0}
+#matrix{z-index:1;opacity:0;transition:opacity 1s}
+#hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.music{position:fixed;z-index:15;right:15px;top:15px;width:34px;height:34px;border-radius:50%;border:1px solid #ff73b966;background:#170710;color:#ff83c2;box-shadow:0 0 18px #ff3e9b88;font-size:18px}
+.sound-hint{position:fixed;right:14px;top:55px;z-index:15;font:8px Arial,sans-serif;letter-spacing:1px;color:#eaa2ca;opacity:.75}
+#stage{position:relative;z-index:3;width:100%;height:100%;min-height:100svh}
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;opacity:0;visibility:hidden;transition:opacity 1s}
+.scene.active{opacity:1;visibility:visible}
+.count-number{font:bold clamp(110px,28vw,190px)/1 Arial,sans-serif;color:#ff4ca6;text-shadow:0 0 12px #ff3c9d,0 0 45px #ff168a;animation:pulse .9s infinite alternate}
+.tiny{position:absolute;bottom:9%;font:9px Arial,sans-serif;letter-spacing:3px;color:#bd719b;text-align:center}
+.birthday{overflow:hidden}
+.particle-title{font:clamp(34px,9vw,70px) "Great Vibes",cursive;color:#ff58ad;text-align:center;letter-spacing:2px;text-shadow:0 0 12px #ff2c98,0 0 35px #f06}
+.sticker{font-size:54px;position:relative;margin-top:24px;filter:drop-shadow(0 0 15px #ff9c36)}
+.sticker span{font-size:24px;position:relative;top:-38px;margin-left:-8px}
+.memories{justify-content:flex-start}
+.note{position:absolute;top:8%;left:7%;width:86%;height:48px;border-radius:7px;background:#fff;color:#b77e87;display:flex;align-items:center;justify-content:center;font:italic 14px "Great Vibes",cursive;box-shadow:0 0 25px #fff5;transition:opacity .8s}
+.note span{position:absolute;right:13px;top:4px;color:#ff65ad;font-size:15px}
+.photo-stage{position:absolute;top:43%;left:50%;width:240px;height:150px;transform:translate(-50%,-50%);perspective:800px;transition:opacity .7s}
+.flip-card{position:absolute;top:0;width:145px;height:122px;padding:2px;background:#f6e9ee;border:1px solid #fff;border-radius:5px;box-shadow:0 0 12px #ff9acb99;overflow:hidden;transition:transform 1.2s,opacity 1s}
+.flip-card img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.card-a{left:5px;transform:rotateY(-12deg) rotate(-2deg);z-index:1}
+.card-b{right:5px;transform:rotateY(12deg) rotate(2deg);z-index:2}
+.card-c{left:48px;top:12px;transform:rotateY(0) scale(.8);z-index:0;opacity:0}
+.photo-stage.spread .card-a{transform:translateX(-43px) rotateY(-22deg) rotate(-8deg);z-index:2}
+.photo-stage.spread .card-b{transform:translateX(43px) rotateY(22deg) rotate(8deg);z-index:3}
+.photo-stage.spread .card-c{opacity:1;transform:translateY(10px) scale(1);z-index:1}
+.photo-stage.fade{opacity:0;transform:translate(-50%,-50%) scale(.45)}
+.heart-collage{position:absolute;top:49%;left:50%;width:min(88vw,370px);height:min(75vw,320px);transform:translate(-50%,-42%) scale(.4);opacity:0;transition:transform 1.5s cubic-bezier(.18,.8,.25,1),opacity 1s}
+.heart-collage.show{opacity:1;transform:translate(-50%,-42%) scale(1)}
+.heart-photo{position:absolute;width:19%;height:26%;padding:3px;border:1px solid #fff;background:#170c13;border-radius:7px;box-shadow:0 0 8px #ff6fb9,0 0 18px #ff4ca477;overflow:hidden;animation:floatCard 3s ease-in-out infinite alternate}
+.heart-photo img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.bottom-message{position:absolute;bottom:7%;font:8px Arial,sans-serif;letter-spacing:3px;color:#c783a8}
+.bottom-message span{color:#ff5ca8;font-size:15px}
+.tap-cover{position:fixed;inset:0;z-index:20;background:radial-gradient(ellipse at center,#1c0714,#000 68%);display:grid;place-items:center;padding:24px;transition:opacity .8s,visibility .8s}
+.tap-cover.hide{opacity:0;visibility:hidden}
+.tap-card{text-align:center;max-width:330px}
+.tap-heart{font-size:58px;color:#ff5ca8;text-shadow:0 0 30px #ff2c98;animation:pulse 1s infinite alternate}
+.tap-card h1{font:42px "Great Vibes",cursive;margin:12px 0;color:#fff}
+.tap-card h1 em{color:#ff72b6}
+.tap-card p{font:italic 14px "Playfair Display",serif;color:#cda8bb;line-height:1.7}
+.tap-card button{margin:23px 0 18px;padding:13px 25px;border:1px solid #ff7bb9;border-radius:30px;background:#ff5ca8;color:#210815;font:12px Arial,sans-serif;letter-spacing:.5px;box-shadow:0 0 25px #ff3b9b66}
+.tap-card small{display:block;font:8px Arial,sans-serif;letter-spacing:3px;color:#aa7290}
+.float-heart{position:absolute;bottom:-30px;color:#ff4f9e;text-shadow:0 0 8px #ff4f9e;animation:rise linear forwards;opacity:.8}
+@keyframes rise{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@keyframes pulse{from{transform:scale(.96);opacity:.8}to{transform:scale(1.04);opacity:1}}
+@keyframes floatCard{from{margin-top:-3px}to{margin-top:4px}}
+@media(max-width:420px){.photo-stage{width:220px}.flip-card{width:135px;height:115px}.heart-collage{width:88vw;height:75vw}.note{top:8%}.tiny{font-size:8px;letter-spacing:2px}}
